@@ -34,16 +34,24 @@ export interface Project {
   live_url: string
   image_url: string
   is_featured: boolean
-  project_type: 'main' | 'hobby'   // 'main' = DA/ML, 'hobby' = hackathon/AI-assisted
+  project_type: 'main' | 'hobby'
   order_index: number
+  category?: string | null
+  featured_rank?: number | null
+  architecture_tags?: string[] | null
+  key_metric?: string | null
+  gallery_images?: string[] | null
 }
 
 export interface Skill {
   id: string
   name: string
   category: string
-  level: number // 1-100
+  level: number
   order_index: number
+  pillar?: string | null
+  tier?: 'core' | 'working' | null
+  proof_metric?: string | null
 }
 
 export interface Certification {
@@ -72,4 +80,29 @@ export interface Hackathon {
   description: string
   live_url: string
   order_index: number
+}
+
+export interface Experience {
+  id: string
+  role: string
+  company: string
+  period: string
+  location: string
+  description: string
+  tech_stack: string[]
+  order_index: number
+  created_at?: string
+}
+
+export interface Milestone {
+  id: string
+  title: string
+  event_category: 'Hackathons & Sprints' | 'Tech Hubs & Visits' | 'Competitions & Wins' | 'Launches & Milestones'
+  event_date: string
+  location: string
+  summary: string
+  cover_image_url: string
+  gallery_images: string[]
+  highlight_badge: string | null
+  created_at: string
 }

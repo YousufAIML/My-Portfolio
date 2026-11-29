@@ -1,19 +1,36 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import {
-  seedProfile, seedProjects, seedSkills,
-  seedCertifications, seedEducation, seedHackathons
+  seedProfile,
+  seedProjects,
+  seedSkills,
+  seedCertifications,
+  seedEducation,
+  seedHackathons,
 } from '../lib/seed'
-import type { Profile, Project, Skill, Certification, Education, Hackathon } from '../lib/supabase'
+import type {
+  Profile,
+  Project,
+  Skill,
+  Certification,
+  Education,
+  Hackathon,
+  Experience,
+  Milestone,
+} from '../lib/supabase'
 
 import Particles from '../components/Particles'
 import Navbar from '../components/Navbar'
+import { DesktopLampToggle } from '../components/LampToggle'
+import StudioFeedback from '../components/StudioFeedback'
+import CommandPalette from '../components/CommandPalette'
 import Hero from '../components/Hero'
-import About from '../components/About'
-import Skills from '../components/Skills'
 import Projects from '../components/Projects'
-import Certifications from '../components/Certifications'
+import Skills from '../components/Skills'
+import ExperienceSection from '../components/Experience'
 import EducationSection from '../components/Education'
+import Certifications from '../components/Certifications'
+import FieldLogs from '../components/FieldLogs'
 import Contact from '../components/Contact'
 
 const hasSupabase = !!(
@@ -29,18 +46,22 @@ export default function Portfolio() {
   const [certs, setCerts] = useState<Certification[]>(seedCertifications)
   const [education, setEducation] = useState<Education[]>(seedEducation)
   const [hackathons, setHackathons] = useState<Hackathon[]>(seedHackathons)
+  const [experiences, setExperiences] = useState<Experience[]>([])
+  const [milestones, setMilestones] = useState<Milestone[]>([])
 
   useEffect(() => {
     if (!hasSupabase) return
 
     const load = async () => {
-      const [p, pr, sk, ce, ed, ha] = await Promise.all([
+      const [p, pr, sk, ce, ed, ha, ex, mi] = await Promise.all([
         supabase.from('profile').select('*').single(),
         supabase.from('projects').select('*').order('order_index'),
         supabase.from('skills').select('*').order('order_index'),
         supabase.from('certifications').select('*').order('order_index'),
         supabase.from('education').select('*').order('order_index'),
         supabase.from('hackathons').select('*').order('order_index'),
+        supabase.from('experiences').select('*').order('order_index'),
+        supabase.from('milestones').select('*').order('event_date', { ascending: false }),
       ])
       if (p.data) setProfile(p.data)
       if (pr.data?.length) setProjects(pr.data)
@@ -48,30 +69,56 @@ export default function Portfolio() {
       if (ce.data?.length) setCerts(ce.data)
       if (ed.data?.length) setEducation(ed.data)
       if (ha.data?.length) setHackathons(ha.data)
+      if (!ex.error && ex.data?.length) setExperiences(ex.data)
+      if (!mi.error && mi.data?.length) setMilestones(mi.data)
     }
 
     load()
   }, [])
 
+  const hasExperience = experiences.length > 0
+  const hasGallery = milestones.length > 0 || hackathons.length > 0
+
   return (
-    <div className="min-h-screen relative ironman-bg">
+    <div className="min-h-screen relative overflow-x-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-500">
+      <StudioFeedback />
+      <CommandPalette
+        profile={profile}
+        projects={projects}
+        hasExperience={hasExperience}
+        hasGallery={hasGallery}
+      />
       <Particles />
-      <Navbar />
+      <DesktopLampToggle />
+      <Navbar hasExperience={hasExperience} hasGallery={hasGallery} />
       <main className="relative z-10">
         <Hero profile={profile} />
-        <div className="section-divider" />
-        <About profile={profile} />
-        <div className="section-divider" />
-        <Skills skills={skills} />
-        <div className="section-divider" />
+        <div className="border-t border-[var(--border-hairline)]" />
         <Projects projects={projects} />
-        <div className="section-divider" />
-        <Certifications certs={certs} />
-        <div className="section-divider" />
-        <EducationSection education={education} hackathons={hackathons} />
-        <div className="section-divider" />
-        <Contact profile={profile} />
+        <div className="border-t border-[var(--border-hairline)]" />
+        <Skills skills={skills} />
+        {hasExperience && (
+          <>
+            <div className="border-t border-[var(--border-hairline)]" />
+            <ExperienceSection experiences={experiences} />
+          </>
+        )}
+        <div className="border-t border-[var(--border-hairline)]" />
+        <EducationSection education={education} />
+        {certs.length > 0 && (
+          <>
+            <div className="border-t border-[var(--border-hairline)]" />
+            <Certifications certs={certs} />
+          </>
+        )}
+        {hasGallery && (
+          <>
+            <div className="border-t border-[var(--border-hairline)]" />
+            <FieldLogs milestones={milestones} hackathons={hackathons} />
+          </>
+        )}
       </main>
+      <Contact profile={profile} hasExperience={hasExperience} hasGallery={hasGallery} />
     </div>
   )
 }

@@ -1,77 +1,85 @@
-import { motion } from 'framer-motion'
-import { useScrollReveal } from '../hooks/useScrollReveal'
-import { useTheme } from '../lib/theme'
 import { Award, ExternalLink } from 'lucide-react'
 import type { Certification } from '../lib/supabase'
 
-// Colors visible in BOTH dark and light modes
-const issuerColor: Record<string, { light: string; dark: string }> = {
-  'freeCodeCamp': { light: '#15803d', dark: '#4ade80' },   // green
-  'Kaggle': { light: '#0369a1', dark: '#38bdf8' },          // sky blue
-  'Udemy': { light: '#92400e', dark: '#fb923c' },           // orange
+function getIssuerBadgeStyle(issuer: string) {
+  const i = issuer.toLowerCase()
+  if (i.includes('freecodecamp')) {
+    return 'bg-emerald-500/15 border-emerald-600/30 text-emerald-800 dark:text-emerald-300'
+  }
+  if (i.includes('kaggle')) {
+    return 'bg-amber-500/15 border-amber-600/35 text-amber-800 dark:text-amber-300'
+  }
+  if (i.includes('google')) {
+    return 'bg-yellow-500/15 border-yellow-600/30 text-yellow-800 dark:text-yellow-300'
+  }
+  if (i.includes('datacamp')) {
+    return 'bg-emerald-500/15 border-emerald-600/30 text-emerald-800 dark:text-emerald-300'
+  }
+  return 'bg-[var(--bg-elevated)] border-[var(--border-strong)] text-[var(--text-secondary)]'
 }
 
 export default function Certifications({ certs }: { certs: Certification[] }) {
-  const { ref, visible } = useScrollReveal()
-  const { theme } = useTheme()
-
-  const getIssuerColor = (issuer: string) => {
-    const colors = issuerColor[issuer] || { light: '#0a8fa0', dark: '#4FC3F7' }
-    return theme === 'dark' ? colors.dark : colors.light
-  }
-
-  const goldColor = theme === 'dark' ? '#C9A84C' : '#8b6914'
+  if (!certs.length) return null
 
   return (
-    <section id="certifications" className="relative z-10 py-16 md:py-24 px-5 md:px-6">
-      <div className="max-w-6xl mx-auto" ref={ref}>
+    <section id="certifications" className="relative z-10 py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-700 dark:text-amber-500/85 block mb-3">
+              Verified Credentials
+            </span>
+            <h2 className="display-heading" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)' }}>
+              Licenses &amp; <span className="editorial-accent font-normal">Certifications</span>
+            </h2>
+          </div>
+          <span className="font-mono text-xs text-[var(--text-muted)]">
+            {certs.length} Verified Credentials
+          </span>
+        </div>
 
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}>
-          <p className="section-label">Credentials</p>
-          <h2 className="section-title font-playfair">Certifications</h2>
-          <div className="gold-line" />
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {certs.map((cert, i) => (
-            <motion.div key={cert.id}
-              initial={{ opacity: 0, y: 32, scale: 0.97 }}
-              animate={visible ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="card-base p-5 group cursor-default relative overflow-hidden">
-
-              {/* Shimmer stripe on hover */}
-              <div className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: `linear-gradient(90deg, transparent, ${goldColor}, transparent)` }} />
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.2)' }}>
-                  <Award size={18} style={{ color: goldColor }} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {certs.map((cert) => (
+            <article key={cert.id} className="studio-card p-6 flex flex-col justify-between gap-5 group">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span
+                    className={`inline-flex items-center px-3 py-1 rounded-full border font-mono text-[0.7rem] font-medium ${getIssuerBadgeStyle(
+                      cert.issuer
+                    )}`}
+                  >
+                    {cert.issuer}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--text-muted)]">{cert.date}</span>
                 </div>
 
-                <div className="flex-1 min-w-0">
-                  <h3 className=" font-bold text-gray-900 dark:text-white text-base leading-tight mb-1">
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Award size={16} className="text-amber-600 dark:text-amber-400" />
+                  </div>
+                  <h3 className="font-sans font-semibold text-base sm:text-lg text-[var(--text-primary)] leading-snug group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                     {cert.title}
                   </h3>
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="font-mono text-xs tracking-wider"
-                      style={{ color: getIssuerColor(cert.issuer) }}>
-                      {cert.issuer}
-                    </span>
-                    <span className="font-mono text-xs text-gray-500 dark:text-gray-400">{cert.date}</span>
-                  </div>
                 </div>
               </div>
 
-              {cert.credential_url && (
-                <a href={cert.credential_url} target="_blank" rel="noreferrer"
-                  className="mt-3 flex items-center gap-1 font-mono text-xs text-gray-400 hover:text-yellow-500 transition-colors">
-                  <ExternalLink size={11} /> View Credential
+              {cert.credential_url ? (
+                <a
+                  href={cert.credential_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-strong)] hover:border-amber-500/45 text-xs font-mono text-amber-700 dark:text-amber-300 transition-colors w-full sm:w-fit"
+                  style={{ touchAction: 'manipulation' }}
+                >
+                  View Credential
+                  <ExternalLink size={13} />
                 </a>
+              ) : (
+                <div className="font-mono text-[0.6875rem] text-[var(--text-muted)] pt-1">
+                  Issued by {cert.issuer}
+                </div>
               )}
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>

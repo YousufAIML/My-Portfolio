@@ -4,25 +4,49 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        xs: '420px',
+      },
       fontFamily: {
-        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"DM Mono"', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        gold: { DEFAULT: '#C9A84C', bright: '#F0C060', dim: '#7a6230' },
-        cyan: { DEFAULT: '#4FC3F7', dim: '#1a4a5c' },
-        dark: { DEFAULT: '#060810', card: '#0a101e', nav: '#080d1a' },
+        obsidian: {
+          DEFAULT: '#09090B',
+          card: '#111113',
+          elevated: '#18181B',
+        },
+        amber: {
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
+          700: '#B45309',
+        },
+        bronze: {
+          DEFAULT: '#D97706',
+          deep: '#92400E',
+        },
       },
       animation: {
-        'glow-pulse': 'glowPulse 2s ease-in-out infinite',
-        'scan': 'scan 3s linear infinite',
-        'float': 'float 4s ease-in-out infinite',
+        'marquee-slow': 'marqueeScroll 36s linear infinite',
+        'float-subtle': 'floatSubtle 6s ease-in-out infinite',
+        'pulse-amber': 'pulseAmber 3s ease-in-out infinite',
       },
       keyframes: {
-        glowPulse: { '0%,100%': { boxShadow: '0 0 10px rgba(201,168,76,0.3)' }, '50%': { boxShadow: '0 0 30px rgba(201,168,76,0.7)' } },
-        scan: { from: { transform: 'translateY(-100%)' }, to: { transform: 'translateY(100vh)' } },
-        float: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } },
+        marqueeScroll: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        floatSubtle: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
+        pulseAmber: {
+          '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.15)' },
+        },
       },
     },
   },
