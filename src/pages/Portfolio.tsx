@@ -63,14 +63,15 @@ export default function Portfolio() {
         supabase.from('experiences').select('*').order('order_index'),
         supabase.from('milestones').select('*').order('event_date', { ascending: false }),
       ])
+      const hasDbProfile = !p.error && !!p.data
       if (p.data) setProfile(p.data)
-      if (pr.data?.length) setProjects(pr.data)
-      if (sk.data?.length) setSkills(sk.data)
-      if (ce.data?.length) setCerts(ce.data)
-      if (ed.data?.length) setEducation(ed.data)
-      if (ha.data?.length) setHackathons(ha.data)
-      if (!ex.error && ex.data?.length) setExperiences(ex.data)
-      if (!mi.error && mi.data?.length) setMilestones(mi.data)
+      if (!pr.error && pr.data && (pr.data.length > 0 || hasDbProfile)) setProjects(pr.data)
+      if (!sk.error && sk.data && (sk.data.length > 0 || hasDbProfile)) setSkills(sk.data)
+      if (!ce.error && ce.data && (ce.data.length > 0 || hasDbProfile)) setCerts(ce.data)
+      if (!ed.error && ed.data && (ed.data.length > 0 || hasDbProfile)) setEducation(ed.data)
+      if (!ha.error && ha.data && (ha.data.length > 0 || hasDbProfile)) setHackathons(ha.data)
+      if (!ex.error && ex.data) setExperiences(ex.data)
+      if (!mi.error && mi.data) setMilestones(mi.data)
     }
 
     load()

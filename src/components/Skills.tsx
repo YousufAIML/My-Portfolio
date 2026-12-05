@@ -18,30 +18,9 @@ import {
   SiJupyter,
   SiVercel,
 } from 'react-icons/si'
-import { BarChart3, Database, Globe, Boxes } from 'lucide-react'
+import { BarChart3, Code2, Database, Globe, Boxes } from 'lucide-react'
 import type { IconType } from 'react-icons'
 import type { Skill } from '../lib/supabase'
-
-const CORE_STACK_ORDER = [
-  'Python',
-  'TypeScript',
-  'JavaScript',
-  'React',
-  'Next.js',
-  'Tailwind CSS',
-  'GSAP',
-  'SQL',
-  'PostgreSQL',
-  'Pandas',
-  'NumPy',
-  'Scikit-Learn',
-  'Power BI',
-  'Supabase',
-  'REST APIs',
-  'Git',
-  'GitHub',
-  'Jupyter',
-]
 
 function OpenAIBrandIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
@@ -82,7 +61,8 @@ function getBrandMeta(name: string): BrandMeta {
   if (n.includes('pandas'))       return { Icon: SiPandas,        color: 'var(--icon-mono)', glow: 'rgba(217, 119, 6, 0.18)' }
   if (n.includes('numpy'))        return { Icon: SiNumpy,         color: '#D97706', glow: 'rgba(217, 119, 6, 0.22)' }
   if (n.includes('scikit'))       return { Icon: SiScikitlearn,   color: '#EA580C', glow: 'rgba(234, 88, 12, 0.24)' }
-  if (n.includes('power bi'))     return { Icon: PowerBIIcon,     color: '#CA8A04', glow: 'rgba(202, 138, 4, 0.24)' }
+  if (n.includes('power bi') || n.includes('powerbi')) return { Icon: PowerBIIcon, color: '#CA8A04', glow: 'rgba(202, 138, 4, 0.24)' }
+  if (n.includes('vs code') || n.includes('vscode')) return { Icon: Code2, color: '#D97706', glow: 'rgba(217, 119, 6, 0.22)' }
   if (n.includes('supabase'))     return { Icon: SiSupabase,      color: '#10B981', glow: 'rgba(16, 185, 129, 0.22)' }
   if (n.includes('github'))       return { Icon: SiGithub,        color: 'var(--icon-mono)', glow: 'rgba(217, 119, 6, 0.18)' }
   if (n === 'git' || n.includes('git &')) return { Icon: SiGit,   color: '#EA580C', glow: 'rgba(234, 88, 12, 0.22)' }
@@ -115,8 +95,9 @@ export default function Skills({ skills }: { skills: Skill[] }) {
     }
   }
 
-  CORE_STACK_ORDER.forEach(addSkill)
   skills.forEach((s) => addSkill(s.name))
+
+  if (displaySkills.length === 0) return null
 
   return (
     <section id="about" className="relative z-10 py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
