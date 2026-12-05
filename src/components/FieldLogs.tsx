@@ -146,16 +146,16 @@ function AmbientPhotoFrame({
   imgClassName?: string
 }) {
   return (
-    <div className={`relative overflow-hidden bg-[var(--bg-elevated)] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#0B0B0F] ${className}`}>
       <img
         src={src}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35 pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-25 pointer-events-none select-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/25 to-black/35 pointer-events-none"
       />
       <img
         src={src}
@@ -492,7 +492,7 @@ function FeaturedEventSpread({
                   src={currentSrc}
                   alt={`${item.title} view ${activeIdx + 1}`}
                   className="w-full h-full"
-                  imgClassName="transition-transform duration-500 group-hover:scale-[1.02] p-1.5 sm:p-2"
+                  imgClassName="transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </motion.div>
             </AnimatePresence>
@@ -640,7 +640,7 @@ function EventGridCard({
       {isHackathonStack && (
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute -top-1.5 inset-x-3 h-4 rounded-t-2xl bg-[var(--bg-elevated)] border border-amber-500/30 -z-10 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:-rotate-1"
+          className="hidden sm:block absolute -top-2 inset-x-5 h-3.5 rounded-t-xl bg-[var(--bg-elevated)] border border-amber-500/30 -z-10 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:-rotate-1"
         />
       )}
 
@@ -655,33 +655,33 @@ function EventGridCard({
       )}
 
       {hasPhotos ? (
-        <button
-          type="button"
-          onClick={() => onOpen(item, 0)}
-          className={`w-full overflow-hidden relative block text-left aspect-[16/10] ${
-            isCompetition ? '' : 'rounded-t-[1.25rem]'
-          }`}
-          style={{ touchAction: 'manipulation' }}
-        >
-          <AmbientPhotoFrame
-            src={previewImg}
-            alt={item.title}
-            className="w-full h-full"
-            imgClassName="transition-transform duration-500 group-hover:scale-[1.03] p-1"
-          />
+        <div className="px-3 pt-3 sm:px-4 sm:pt-4">
+          <button
+            type="button"
+            onClick={() => onOpen(item, 0)}
+            className="w-full overflow-hidden relative block text-left aspect-[3/2] rounded-xl border border-[var(--border-strong)] bg-[#0B0B0F]"
+            style={{ touchAction: 'manipulation' }}
+          >
+            <AmbientPhotoFrame
+              src={previewImg}
+              alt={item.title}
+              className="w-full h-full"
+              imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
+            />
 
-          {allImgs.length > 1 && (
-            <div className="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/20 font-mono text-[0.6875rem] text-white flex items-center gap-1.5">
-              <Images size={12} className="text-amber-400" />
-              <span>{allImgs.length} Photos</span>
+            {allImgs.length > 1 && (
+              <div className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/20 font-mono text-[0.6875rem] text-white flex items-center gap-1.5">
+                <Images size={12} className="text-amber-400" />
+                <span>{allImgs.length} Photos</span>
+              </div>
+            )}
+
+            <div className="absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 font-mono text-[0.625rem] uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <CatIcon size={11} />
+              <span>{style.frameLabel}</span>
             </div>
-          )}
-
-          <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 font-mono text-[0.625rem] uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-            <CatIcon size={11} />
-            <span>{style.frameLabel}</span>
-          </div>
-        </button>
+          </button>
+        </div>
       ) : (
         /* Typographic Podium / Trophy Banner for wins without photos (e.g. Codathon) */
         <div className="px-6 pt-6 pb-2 relative overflow-hidden">
